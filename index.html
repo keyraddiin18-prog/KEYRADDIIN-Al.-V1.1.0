@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="KEYRADDIIN AI V1.1 — Your Personal AI Learning Assistant">
+<link rel="manifest" href="./manifest.json">
+<title>KEYRADDIIN AI</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\\[','\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#17233d;--line:#263653;--text:#eef4ff;--muted:#9aabc5;--blue:#3b82f6;--violet:#8b5cf6;--cyan:#38bdf8;--good:#34d399;--bad:#fb7185;--gold:#d4af37;--navy:#0b1f3a;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:270px 1fr}
+.sidebar{background:#0e1729;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px;z-index:5;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px;border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 25px #3b82f655;color:white}
+.brand strong{display:block;letter-spacing:.7px}.brand small{color:var(--muted);font-size:11px}
+.navlabel{font-size:10px;letter-spacing:1.5px;color:#71839f;font-weight:800;padding:0 10px}
+.nav{display:grid;gap:5px}.nav button,.side-action{border:0;background:transparent;color:#b9c7dc;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px}
+.nav button:hover,.nav button.active,.side-action:hover{background:#1b2a46;color:white}.ico{width:19px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;display:grid;gap:9px}.status{border:1px solid var(--line);background:#111d32;padding:12px;border-radius:12px;font-size:11px;color:var(--muted);line-height:1.6}.dot{display:inline-block;width:7px;height:7px;background:var(--good);border-radius:50%;margin-right:6px}
+.main{min-width:0;display:flex;flex-direction:column;height:100vh;height:100dvh}
+.topbar{height:68px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#0b1020eF;backdrop-filter:blur(12px);gap:10px}
+.top-left,.top-right{display:flex;align-items:center;gap:12px}.page-title{font-size:14px;font-weight:750}.sub-title{font-size:11px;color:var(--muted);margin-top:3px}
+.pill{font-size:10px;padding:5px 9px;border:1px solid #31466b;border-radius:20px;color:#b7c9e7;background:#15233b}
+.iconbtn{width:37px;height:37px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px}
+.content{flex:1;overflow:auto;padding:26px;scroll-behavior:smooth}
+.view{display:none;max-width:1100px;margin:0 auto}.view.active{display:block}
+.hero{padding:34px;border:1px solid #2b4167;border-radius:22px;background:radial-gradient(circle at 85% 15%,#6546ba55,transparent 34%),linear-gradient(125deg,#142747,#11172b 65%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.eyebrow{font-size:10px;color:#9fc5ff;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.1;margin:13px 0 10px;max-width:650px}.gradient{background:linear-gradient(90deg,#60a5fa,#c4b5fd);color:transparent;background-clip:text;-webkit-background-clip:text}.hero p{color:#b6c6df;max-width:600px;line-height:1.7;font-size:13px}
+.primary{border:0;border-radius:11px;background:linear-gradient(100deg,var(--blue),var(--violet));color:white;font-weight:750;padding:12px 17px;box-shadow:0 8px 24px #3b82f633}.secondary{border:1px solid var(--line);border-radius:11px;background:#17243b;color:var(--text);padding:11px 15px}.danger{border:1px solid #6b1f2b;background:#3d1520;color:#fecaca;border-radius:11px;padding:10px 14px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px;flex-wrap:wrap;gap:10px}.section-head h2{font-size:16px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.feature{border:1px solid var(--line);background:linear-gradient(145deg,#14213a,#10182a);border-radius:16px;padding:18px;min-height:145px;cursor:pointer;transition:.2s}
+.feature:hover{transform:translateY(-3px);border-color:#5275b4}.feature .ficon{font-size:22px}.feature h3{font-size:13px;margin:13px 0 6px}.feature p{font-size:11px;line-height:1.55;color:var(--muted);margin:0}
+.chat-shell{height:calc(100dvh - 122px);min-height:440px;display:flex;flex-direction:column;max-width:980px;margin:0 auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0e1728}
+.chat-head{padding:13px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.chat-head strong{font-size:13px}.chat-head small{color:var(--muted);font-size:10px}
+.messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:17px}
+.welcome{margin:auto;text-align:center;max-width:510px}.welcome .orb{width:65px;height:65px;border-radius:22px;background:linear-gradient(135deg,#2563eb,#8b5cf6);display:grid;place-items:center;font-size:27px;margin:0 auto 18px;box-shadow:0 12px 35px #5b55c955}.welcome h2{font-size:22px;margin:0 0 8px}.welcome p{color:var(--muted);font-size:12px;line-height:1.6}
+.suggestions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}.suggestions button{font-size:11px;background:#15233a;color:#c8d8ef;border:1px solid var(--line);border-radius:20px;padding:9px 12px}
+.msg{display:flex;gap:10px;max-width:88%;align-items:flex-start}.msg.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:30px;height:30px;flex-shrink:0;border-radius:10px;background:#243c66;display:grid;place-items:center;font-size:12px;color:white}.msg.assistant .avatar{background:linear-gradient(135deg,#2563eb,#8b5cf6)}
+.bubble{border:1px solid var(--line);background:#152139;padding:12px 14px;border-radius:5px 15px 15px 15px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}.user .bubble{background:#1c3970;border-color:#315da2;border-radius:15px 5px 15px 15px}
+.bubble pre.code-block{background:#0a1424;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.55;position:relative}
+.code-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:9.5px;color:#7b8aa3;letter-spacing:1px;text-transform:uppercase}
+.copy-code{background:#1a2a42;border:1px solid var(--line);color:#c8d8ef;font-size:9.5px;padding:3px 8px;border-radius:5px}
+.bubble code:not(pre code){background:#0a1424;padding:1px 5px;border-radius:4px;font-family:ui-monospace,monospace;font-size:11.5px;color:#a5d6ff}
+.bubble a{color:#7cb3ff;text-decoration:underline}
+.bubble h1,.bubble h2,.bubble h3{font-size:14px;margin:10px 0 6px}
+.bubble ul,.bubble ol{padding-left:20px;margin:6px 0}
+.bubble p{margin:6px 0}
+.msg-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.msg-actions button{background:transparent;border:1px solid #2a3d5a;color:#8fa5c6;font-size:10px;padding:4px 9px;border-radius:6px}
+.msg-actions button:hover{background:#1a2a42;color:white}
+.msg-time{font-size:9px;color:#6b7b95;margin-top:4px}
+.composer-wrap{padding:13px 16px 15px;border-top:1px solid var(--line);background:#101a2d;position:relative}
+.attachments-preview{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.attachment-preview{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0c1424;border:1px solid var(--line);border-radius:10px;font-size:11px;color:#c8d8ef}
+.attachment-preview img{width:36px;height:36px;object-fit:cover;border-radius:6px}
+.attachment-preview .fname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attachment-preview .remove-att{background:transparent;border:0;color:#fb7185;font-size:14px;padding:4px}
+.composer{display:flex;align-items:flex-end;gap:6px;border:1px solid #344967;background:#0c1424;border-radius:15px;padding:6px;position:relative}
+.attach-btn{width:38px;height:38px;border:1px solid var(--line);background:#152139;color:var(--text);border-radius:10px;font-size:18px;flex-shrink:0}
+.attach-menu{position:absolute;bottom:100%;left:0;background:#142135;border:1px solid var(--line);border-radius:12px;padding:6px;display:none;min-width:210px;box-shadow:0 12px 35px #000a;z-index:10;margin-bottom:8px}
+.attach-menu.show{display:block}
+.attach-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;border:0;background:transparent;color:var(--text);border-radius:8px;font-size:12px}
+.attach-menu button:hover{background:#1b2a46}
+.composer textarea{flex:1;resize:none;max-height:140px;min-height:40px;border:0;outline:0;background:transparent;color:var(--text);padding:10px 5px;font-size:13px}
+.send{width:42px;height:42px;border:0;border-radius:12px;color:white;background:linear-gradient(135deg,var(--blue),var(--violet));font-size:17px;flex-shrink:0}.send:disabled{opacity:.5}
+.hint{text-align:center;font-size:9px;color:#7587a2;margin-top:8px}
+.panel{background:#111c30;border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:14px}.panel h2{font-size:16px;margin:0 0 14px}
+.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:11px;color:#aebed5}.field input,.field textarea,.field select{width:100%;border:1px solid #304360;background:#0b1425;color:var(--text);border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+.search-input{width:100%;border:1px solid var(--line);background:#0b1425;color:var(--text);border-radius:10px;padding:10px 12px;font-size:12px;margin-bottom:12px}
+.chat-list{display:grid;gap:8px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#111d32}
+.history-item button{background:transparent;border:0;color:var(--text);text-align:left;min-width:0;flex:1}
+.history-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.history-actions{display:flex;gap:6px}
+.history-actions button{background:transparent;border:1px solid #2a3d5a;color:#8fa5c6;font-size:10px;padding:4px 8px;border-radius:6px;flex:none}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:25px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1e2d48;border:1px solid #45618c;padding:11px 16px;border-radius:12px;font-size:12px;z-index:1000;box-shadow:var(--shadow);display:none;max-width:90vw}
+.mobile-menu{display:none}.light{--bg:#f3f6fc;--panel:#fff;--panel2:#edf2fa;--line:#d8e0ee;--text:#14213a;--muted:#64748b}.light .sidebar{background:#fff}.light .topbar{background:#ffffffed}.light .chat-shell{background:#fff}.light .messages{background:#f8faff}.light .bubble{background:#edf2fb;color:#14213a}.light .user .bubble{background:#dce9ff}.light .composer-wrap{background:#f5f8fd}.light .composer{background:#fff}.light .composer textarea{color:#14213a}.light .panel,.light .history-item{background:#fff}.light .field input,.light .field textarea,.light .field select,.light .search-input{background:#fff;color:#14213a}
+.light .bubble pre.code-block{background:#eef2fa;color:#1e293b}.light .bubble code:not(pre code){background:#eef2fa;color:#1e40af}
+.auth-screen{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#1a2a4a,#080b12 55%);z-index:200;padding:20px;overflow:auto}
+.auth-card{width:100%;max-width:440px;background:#0e1729;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 30px 80px #000a;margin:20px 0}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.auth-brand .logo{width:46px;height:46px;font-size:22px}
+.auth-brand h1{font-size:18px;margin:0;letter-spacing:.5px}
+.auth-brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.auth-tagline{font-size:12px;color:var(--muted);line-height:1.6;margin:14px 0 20px}
+.auth-tabs{display:flex;gap:6px;margin-bottom:18px;background:#0b1425;border:1px solid var(--line);border-radius:12px;padding:4px}
+.auth-tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:9px;font-size:12px;font-weight:700}
+.auth-tabs button.active{background:#1c2a48;color:white}
+.auth-form{display:none}.auth-form.active{display:block}
+.auth-error{background:#3d1520;border:1px solid #6b1f2b;color:#fecaca;padding:10px;border-radius:9px;font-size:11.5px;margin:10px 0;display:none}
+.auth-error.show{display:block}
+.auth-success{background:#0f3427;border:1px solid #16543f;color:#a7f3d0;padding:10px;border-radius:9px;font-size:11.5px;margin:10px 0;display:none}
+.auth-success.show{display:block}
+.auth-notice{font-size:10.5px;color:#8fa5c6;line-height:1.55;background:#0b1425;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:16px}
+.auth-notice b{color:#c8d8ef}
+.auth-footer{text-align:center;font-size:11px;color:var(--muted);margin-top:16px}
+.auth-footer a{color:#7cb3ff;text-decoration:none}
+.user-menu{position:relative}
+.user-btn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:5px 10px 5px 5px;border-radius:11px;color:var(--text);font-size:12px}
+.user-avatar{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-size:11px;font-weight:800;color:white}
+.user-dropdown{position:absolute;top:100%;right:0;margin-top:8px;background:#142135;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:200px;box-shadow:0 12px 35px #000a;display:none;z-index:50}
+.user-dropdown.show{display:block}
+.user-dropdown button{display:block;width:100%;text-align:left;padding:10px;border:0;background:transparent;color:var(--text);border-radius:8px;font-size:12px}
+.user-dropdown button:hover{background:#1b2a46}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tool-card{border:1px solid var(--line);background:linear-gradient(145deg,#14213a,#10182a);border-radius:14px;padding:16px;cursor:pointer;transition:.2s}
+.tool-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 35px #d4af3722}
+.tool-card .ticon{font-size:22px;margin-bottom:10px}
+.tool-card h3{font-size:13px;margin:0 0 6px}
+.tool-card p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+.premium-payment{background:#142135;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.pay-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:12.5px;border-bottom:1px solid #1e2d45}
+.pay-row:last-child{border-bottom:0}
+.pay-row span{color:var(--muted)}
+.pay-row b{font-weight:700;color:var(--text)}
+.copy-btn{background:#1a2a42;border:1px solid var(--line);color:#c8d8ef;font-size:10px;padding:3px 8px;border-radius:6px;margin-left:8px}
+.copy-btn:hover{background:#25395c;color:white}
+.premium-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),#b8860b);color:#1a1305;font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;letter-spacing:.5px}
+.profile-avatar{width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-size:30px;font-weight:800;color:white;margin:0 auto 14px;letter-spacing:1px}
+.social-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.social-row input{flex:1}
+.social-row .remove-social{background:transparent;border:1px solid #6b1f2b;color:#fb7185;border-radius:8px;padding:8px 10px;font-size:11px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-285px;top:0;bottom:0;width:270px;transition:left .22s;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobile-menu{display:inline-grid;place-items:center}.content{padding:17px}.topbar{padding:0 14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chat-shell{height:calc(100dvh - 106px)}.two-col{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:9px}.feature{padding:13px;min-height:135px}.hero{padding:23px}.hero p{font-size:12px}.content{padding:12px}.topbar{height:60px}.chat-shell{height:calc(100dvh - 84px);min-height:400px;border-radius:13px}.messages{padding:14px}.msg{max-width:96%}.pill{display:none}.user-btn span:not(.user-avatar){display:none}.auth-card{padding:24px 20px}}
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="logo">K</div>
+      <div>
+        <h1>KEYRADDIIN AI</h1>
+        <small>Your Personal AI Learning Assistant</small>
+      </div>
+    </div>
+    <p class="auth-tagline">Welcome. Sign in to access your chat, notes, learning tools and preferences. Everything is stored locally on this device.</p>
+
+    <div class="auth-tabs">
+      <button class="active" data-auth="login">Login</button>
+      <button data-auth="register">Create Account</button>
+    </div>
+
+    <!-- Login form -->
+    <form class="auth-form active" id="loginForm">
+      <div class="auth-error" id="loginError"></div>
+      <div class="field">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" autocomplete="username" placeholder="your_username">
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin:6px 0 14px">
+        <input type="checkbox" id="rememberMe"> Remember my username
+      </label>
+      <button type="submit" class="primary" style="width:100%">Login</button>
+    </form>
+
+    <!-- Register form -->
+    <form class="auth-form" id="registerForm">
+      <div class="auth-error" id="registerError"></div>
+      <div class="auth-success" id="registerSuccess"></div>
+      <div class="field">
+        <label for="regFullName">Full name</label>
+        <input type="text" id="regFullName" autocomplete="name" placeholder="Your full name">
+      </div>
+      <div class="field">
+        <label for="regUsername">Username</label>
+        <input type="text" id="regUsername" autocomplete="username" placeholder="Lowercase letters, numbers, underscore">
+      </div>
+      <div class="field">
+        <label for="regEmail">Email (optional)</label>
+        <input type="email" id="regEmail" autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" autocomplete="new-password" placeholder="At least 6 characters">
+      </div>
+      <div class="field">
+        <label for="regConfirm">Confirm password</label>
+        <input type="password" id="regConfirm" autocomplete="new-password" placeholder="Repeat password">
+      </div>
+      <button type="submit" class="primary" style="width:100%;margin-top:10px">Create Account</button>
+    </form>
+
+    <div class="auth-notice">
+      <b>⚠ Local demo account.</b> Passwords are hashed in your browser with Web Crypto (PBKDF2-SHA256). Account data is stored only in this browser on this device. It does not sync between devices. This is a demo system — not production-grade security. You may delete your demo account at any time from Settings.
+    </div>
+    <div class="auth-footer">
+      KEYRADDIIN AI v1.1.0 · Forgot password? Create a new demo account or contact us on <a href="https://t.me/Keyraddiinmedia" target="_blank" rel="noopener noreferrer">Telegram</a>.
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div class="app" id="appScreen" style="display:none">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">K</div><div><strong>KEYRADDIIN AI</strong><small>Intelligence • Learning • Growth</small></div></div>
+ <div><div class="navlabel" data-i18n="nav_workspace">WORKSPACE</div><nav class="nav">
+  <button class="active" data-view="home"><span class="ico">⌂</span><span data-i18n="nav_home">Home dashboard</span></button>
+  <button data-view="chat"><span class="ico">✧</span><span data-i18n="nav_chat">AI Chat</span></button>
+  <button data-view="history"><span class="ico">◷</span><span data-i18n="nav_history">Chat history</span></button>
+  <button data-view="teacher"><span class="ico">▤</span><span data-i18n="nav_teacher">AI Teacher</span></button>
+  <button data-view="student"><span class="ico">◈</span><span data-i18n="nav_student">Student Tools</span></button>
+  <button data-view="pdf"><span class="ico">▧</span><span data-i18n="nav_pdf">PDF Reader</span></button>
+  <button data-view="voice"><span class="ico">♬</span><span data-i18n="nav_voice">Voice Demo</span></button>
+ </nav></div>
+ <div><div class="navlabel" data-i18n="nav_preferences">PREFERENCES</div><nav class="nav">
+  <button data-view="memory"><span class="ico">◇</span><span data-i18n="nav_memory">AI Memory</span></button>
+  <button data-view="premium"><span class="ico">★</span><span data-i18n="nav_premium">Premium</span></button>
+  <button data-view="profile"><span class="ico">◉</span><span data-i18n="nav_profile">My Profile</span></button>
+  <button data-view="settings"><span class="ico">⚙</span><span data-i18n="nav_settings">Settings</span></button>
+  <button data-view="about"><span class="ico">ⓘ</span><span data-i18n="nav_about">About & Help</span></button>
+ </nav></div>
+ <div class="sidebar-bottom">
+  <div class="status"><span class="dot"></span><b>App ready</b><br>Backend: <span id="backendStatus">Not checked</span><br><small>AI replies need a working backend configuration.</small></div>
+  <button class="side-action" id="newChatSide">＋ &nbsp; <span data-i18n="nav_newchat">New conversation</span></button>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div class="top-left">
+    <button class="iconbtn mobile-menu" id="menuBtn">☰</button>
+    <div><div class="page-title" id="pageTitle">Home dashboard</div><div class="sub-title" id="pageSub">Your intelligent workspace</div></div>
+  </div>
+  <div class="top-right">
+    <span class="pill">V1.1.0 • WEB APP</span>
+    <button class="iconbtn" id="themeBtn" title="Toggle theme">☼</button>
+    <div class="user-menu">
+      <button class="user-btn" id="userBtn"><span class="user-avatar" id="userAvatar">U</span><span id="userName">User</span></button>
+      <div class="user-dropdown" id="userDropdown">
+        <button data-go="profile">◉ My Profile</button>
+        <button data-go="settings">⚙ Settings</button>
+        <button id="logoutBtn">⎋ Logout</button>
+      </div>
+    </div>
+  </div>
+ </header>
+
+ <div class="content">
+
+  <!-- HOME -->
+  <section class="view active" id="home">
+   <div class="hero"><div class="eyebrow">WELCOME TO YOUR AI WORKSPACE</div><h1>Think smarter.<br><span class="gradient">Learn without limits.</span></h1><p>Meet KEYRADDIIN AI — a focused workspace for learning, asking questions, exploring ideas and getting everyday tasks done.</p><div class="hero-actions"><button class="primary" id="startChat">✧ Start chatting</button><button class="secondary" data-go="student">Explore Student Tools</button></div></div>
+   <div class="section-head"><h2>Your workspace</h2><span>Choose a tool to begin</span></div>
+   <div class="grid">
+    <div class="feature" data-go="chat"><div class="ficon">✧</div><h3>AI Chat</h3><p>Ask questions, brainstorm, write and explore topics with math support.</p></div>
+    <div class="feature" data-go="student"><div class="ficon">◈</div><h3>Student Tools</h3><p>Math, Physics, Chemistry, Biology, English, Geography, History and more.</p></div>
+    <div class="feature" data-go="teacher"><div class="ficon">▤</div><h3>AI Teacher</h3><p>Structured study prompts for any topic and grade level.</p></div>
+    <div class="feature" data-go="pdf"><div class="ficon">▧</div><h3>PDF Reader</h3><p>Open and read PDF documents locally on this device.</p></div>
+    <div class="feature" data-go="voice"><div class="ficon">♬</div><h3>Voice Demo</h3><p>Browser speech recognition and text-to-speech.</p></div>
+    <div class="feature" data-go="premium"><div class="ficon">★</div><h3>Premium</h3><p>Support the project via M-Pesa or E-Birr. See how to activate.</p></div>
+   </div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="view" id="chat">
+   <div class="chat-shell">
+    <div class="chat-head">
+      <div><strong>✧ KEYRADDIIN AI</strong><br><small id="chatSub">New conversation</small></div>
+      <button class="secondary" id="clearChat">＋ New chat</button>
+    </div>
+    <div class="messages" id="messages">
+      <div class="welcome" id="welcome">
+        <div class="orb">✧</div>
+        <h2>What can I help you with?</h2>
+        <p>Ask a question, learn a new concept, or work through an idea step by step. Math supported with LaTeX.</p>
+        <div class="suggestions">
+          <button>Explain photosynthesis step by step</button>
+          <button>Solve: $x^2 - 5x + 6 = 0$</button>
+          <button>Help me study English grammar</button>
+        </div>
+      </div>
+    </div>
+    <div class="composer-wrap">
+      <div class="attachments-preview" id="attachPreview"></div>
+      <div class="composer">
+        <button class="attach-btn" id="attachBtn" title="Add attachment">＋</button>
+        <div class="attach-menu" id="attachMenu">
+          <button data-attach="image">🖼 Upload image</button>
+          <button data-attach="camera">📷 Take photo</button>
+          <button data-attach="pdf">📄 Upload PDF</button>
+          <button data-attach="doc">📎 Upload document</button>
+        </div>
+        <textarea id="prompt" rows="1" placeholder="Message KEYRADDIIN AI..."></textarea>
+        <button class="send" id="sendBtn" title="Send message">➤</button>
+      </div>
+      <div class="hint">Check important information. Do not share passwords or private details. Image understanding depends on backend support.</div>
+    </div>
+   </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="view" id="history">
+   <div class="section-head"><h2>Chat history</h2><span>Saved on this device, for your account only</span></div>
+   <div class="panel">
+     <input type="text" class="search-input" id="historySearch" placeholder="Search conversations...">
+     <div id="historyList" class="chat-list"></div>
+   </div>
+  </section>
+
+  <!-- TEACHER -->
+  <section class="view" id="teacher">
+   <div class="hero"><div class="eyebrow">LEARNING SPACE</div><h1>AI <span class="gradient">Teacher</span></h1><p>Use the study prompt builder below to create a structured lesson. The prompt opens in your AI Chat.</p><button class="primary" id="teacherStart">Start a lesson →</button></div>
+   <div class="panel" style="margin-top:18px"><h2>Study prompt builder</h2>
+     <div class="field"><label>Subject</label><input id="subject" placeholder="e.g. Biology"></div>
+     <div class="field"><label>Grade / level</label><input id="grade" placeholder="e.g. Grade 10"></div>
+     <div class="field"><label>Topic</label><input id="topic" placeholder="What do you want to learn?"></div>
+     <div class="field"><label>Preferred explanation language</label><select id="teachLang"><option>English with Afaan Oromoo explanations</option><option>English</option><option>Afaan Oromoo</option></select></div>
+     <button class="primary" id="makeLesson">Create lesson prompt</button>
+   </div>
+  </section>
+
+  <!-- STUDENT TOOLS -->
+  <section class="view" id="student">
+   <div class="section-head"><h2>Student Learning Center</h2><span>Choose a subject assistant</span></div>
+   <div class="panel">
+     <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:0">Each tool generates a focused learning prompt and opens it in your AI Chat. All tools use the same KEYRADDIIN AI backend — no separate specialized models are deployed.</p>
+   </div>
+   <div class="tools-grid" id="toolsGrid"></div>
+  </section>
+
+  <!-- PDF -->
+  <section class="view" id="pdf">
+   <div class="section-head"><h2>PDF Reader</h2><span>Local document viewer</span></div>
+   <div class="panel"><h2>Open a PDF file</h2><p style="color:var(--muted);font-size:12px;line-height:1.6">Choose a PDF stored on your device. The file opens locally in your browser — it is not uploaded by this page.</p>
+     <input type="file" id="pdfFile" accept="application/pdf" style="color:var(--muted);font-size:12px">
+     <div id="pdfName" style="font-size:11px;color:var(--muted);margin-top:10px"></div>
+     <button class="secondary" id="clearPdf" style="margin-top:10px;display:none">Clear document</button>
+   </div>
+   <div class="panel" style="padding:0;overflow:hidden"><iframe id="pdfFrame" title="PDF document" style="width:100%;height:65vh;border:0;background:white"></iframe></div>
+  </section>
+
+  <!-- VOICE -->
+  <section class="view" id="voice">
+   <div class="section-head"><h2>Voice Demo</h2><span>Browser-based tools</span></div>
+   <div class="panel"><h2>Speech recognition</h2><p style="color:var(--muted);font-size:12px;line-height:1.6">This is a browser speech demo — not live AI voice conversation. Support depends on your browser and device. Speech recognition may use an online browser service.</p>
+     <div class="field"><label>Recognition language</label><select id="voiceLang"><option value="en-US">English (US)</option><option value="om-ET">Afaan Oromoo (if supported by device)</option><option value="am-ET">Amharic</option></select></div>
+     <button class="primary" id="voiceStart">🎙 Start listening</button> <button class="secondary" id="voiceStop">Stop</button>
+     <div class="field"><label>Recognized text</label><textarea id="voiceText" rows="4" placeholder="Your speech transcript appears here..."></textarea></div>
+     <button class="secondary" id="speakText">▶ Read text aloud</button>
+   </div>
+  </section>
+
+  <!-- MEMORY -->
+  <section class="view" id="memory">
+   <div class="section-head"><h2>AI Memory</h2><span>Local notes for your account</span></div>
+   <div class="panel"><h2>Save a new note</h2><p style="color:var(--muted);font-size:12px">These notes are stored in this browser only, scoped to your account. They are not automatically sent to the AI.</p>
+     <div class="field"><textarea id="memoryInput" rows="3" placeholder="Add a preference, formula, or study note..."></textarea></div>
+     <button class="primary" id="saveMemory">Save note</button>
+   </div>
+   <div class="panel"><h2>Saved notes</h2>
+     <div id="memoryList" class="chat-list"></div>
+     <button class="danger" id="clearMemory" style="margin-top:12px">Clear all notes</button>
+   </div>
+  </section>
+
+  <!-- PREMIUM -->
+  <section class="view" id="premium">
+   <div class="hero">
+     <div class="eyebrow">SUPPORT KEYRADDIIN AI</div>
+     <h1>Premium <span class="gradient">Support</span></h1>
+     <p>Your support helps maintain servers, add new learning tools and keep KEYRADDIIN AI free for students. Choose any method below.</p>
+   </div>
+
+   <div class="panel" style="margin-top:18px">
+     <h2>💳 M-Pesa</h2>
+     <div class="premium-payment">
+       <div class="pay-row"><span>Payment method</span><b>M-Pesa</b></div>
+       <div class="pay-row"><span>Phone / Account</span><b>+251799574155 <button class="copy-btn" data-copy="+251799574155">Copy</button></b></div>
+       <div class="pay-row"><span>Account holder</span><b>Abdalla Jibrail</b></div>
+     </div>
+   </div>
+
+   <div class="panel">
+     <h2>💳 E-Birr</h2>
+     <div class="premium-payment">
+       <div class="pay-row"><span>Payment method</span><b>E-Birr</b></div>
+       <div class="pay-row"><span>Phone / Account</span><b>+251995555866 <button class="copy-btn" data-copy="+251995555866">Copy</button></b></div>
+       <div class="pay-row"><span>Account holder</span><b>keyraddiin Abdella Jibraill</b></div>
+     </div>
+   </div>
+
+   <div class="panel">
+     <h2>📱 How to activate Premium</h2>
+     <ol style="font-size:12.5px;color:var(--muted);line-height:1.9;padding-left:20px">
+       <li>Send the payment amount via <b style="color:var(--text)">M-Pesa</b> or <b style="color:var(--text)">E-Birr</b> using the numbers above.</li>
+       <li>Take a screenshot of your payment confirmation.</li>
+       <li>Send the screenshot to our Telegram channel (link below).</li>
+       <li>Our team will manually verify your payment and reply.</li>
+     </ol>
+     <p style="font-size:11px;color:var(--muted);margin:10px 0 0">Manual verification — payments are confirmed by our team. There is no automatic verification in this web app.</p>
+   </div>
+
+   <div class="panel">
+     <h2>📢 Telegram</h2>
+     <p style="font-size:12.5px;color:var(--muted);line-height:1.7">Send your payment screenshot and get support on our Telegram channel:</p>
+     <p style="margin:10px 0"><a href="https://t.me/Keyraddiinmedia" target="_blank" rel="noopener noreferrer" style="color:#7cb3ff;font-size:13px;font-weight:700">→ Keyraddiin Media Channel</a></p>
+   </div>
+
+   <div class="panel" style="text-align:center;padding:22px">
+     <p style="font-size:11px;color:var(--muted);margin:0 0 8px;letter-spacing:1px">MORE LEARNING RESOURCES</p>
+     <a href="https://t.me/addlist/yKieRbDZ1UM5M2Jk" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:#7cb3ff;font-size:13px;font-weight:700">Join the Telegram resource list →</a>
+   </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="view" id="profile">
+   <div class="section-head"><h2>My Profile</h2><span>Personal information & social links</span></div>
+
+   <div class="panel" style="text-align:center">
+     <div class="profile-avatar" id="profileAvatar">U</div>
+     <p style="font-size:11px;color:var(--muted);margin:0">Your initials are used as a text avatar.</p>
+   </div>
+
+   <div class="panel">
+     <h2>Personal information</h2>
+     <div class="two-col">
+       <div class="field"><label>Full name</label><input id="pfFullName"></div>
+       <div class="field"><label>Username</label><input id="pfUsername" disabled></div>
+     </div>
+     <div class="field"><label>Email (optional)</label><input id="pfEmail" type="email"></div>
+     <div class="field"><label>Short biography</label><textarea id="pfBio" rows="2" placeholder="A short line about yourself"></textarea></div>
+     <div class="two-col">
+       <div class="field"><label>Educational level</label>
+         <select id="pfLevel">
+           <option value="">Choose...</option>
+           <option>Primary school</option>
+           <option>Secondary school</option>
+           <option>High school</option>
+           <option>University student</option>
+           <option>Graduate</option>
+           <option>Self-learner</option>
+           <option>Teacher</option>
+         </select>
+       </div>
+       <div class="field"><label>Preferred language</label>
+         <select id="pfLang">
+           <option value="English">English</option>
+           <option value="Afaan Oromoo">Afaan Oromoo</option>
+           <option value="Amharic">Amharic</option>
+           <option value="Arabic">Arabic</option>
+         </select>
+       </div>
+     </div>
+     <div class="field"><label>Learning interests</label><input id="pfInterests" placeholder="e.g. Mathematics, Physics, Coding"></div>
+     <div class="field"><label>Personal goals</label><textarea id="pfGoals" rows="2" placeholder="What do you want to achieve?"></textarea></div>
+     <button class="primary" id="saveProfile">Save profile</button>
+   </div>
+
+   <div class="panel">
+     <h2>Social media links</h2>
+     <p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:0">Add your public profiles. Links open in a new tab with safe attributes. URLs must start with http:// or https://.</p>
+     <div id="socialList"></div>
+     <div class="field" style="margin-top:12px">
+       <label>Add a new link</label>
+       <div class="social-row">
+         <select id="socialType" style="flex:0 0 130px">
+           <option value="telegram">Telegram</option>
+           <option value="youtube">YouTube</option>
+           <option value="website">Website</option>
+           <option value="other">Other</option>
+         </select>
+         <input id="socialUrl" placeholder="https://...">
+         <button class="secondary" id="addSocial">Add</button>
+       </div>
+     </div>
+   </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="settings">
+   <div class="section-head"><h2>Settings</h2><span>App preferences</span></div>
+
+   <div class="panel"><h2>Appearance</h2>
+     <div class="field"><label>Theme</label><select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+     <div class="field"><label>Interface language</label><select id="uiLang"><option value="en">English</option><option value="om">Afaan Oromoo</option></select></div>
+     <button class="primary" id="saveSettings">Save preferences</button>
+   </div>
+
+   <div class="panel"><h2>Account</h2>
+     <div class="two-col">
+       <div class="field"><label>Signed in as</label><input id="setUsername" disabled></div>
+       <div class="field"><label>Account created</label><input id="setCreated" disabled></div>
+     </div>
+     <button class="secondary" id="goProfile">Open My Profile</button>
+     <button class="secondary" id="logoutBtn2">Logout</button>
+     <button class="danger" id="deleteAccount">Delete demo account</button>
+     <p style="font-size:11px;color:var(--muted);margin-top:10px">Deleting the account permanently removes your profile, chat history, notes, settings and social links from this browser.</p>
+   </div>
+
+   <div class="panel"><h2>Backend connection</h2>
+     <div class="field"><label>API base URL</label><input id="apiBase" value="https://keyraddiin-ai-backend.onrender.com"></div>
+     <button class="secondary" id="testBackend">Test backend health</button>
+     <p id="testResult" style="font-size:11px;color:var(--muted);line-height:1.5"></p>
+     <small style="color:var(--muted)">The API key must remain on the backend server. Never paste it into this page.</small>
+   </div>
+
+   <div class="panel"><h2>Data management</h2>
+     <button class="secondary" id="exportChats">Export chat history</button>
+     <button class="secondary" id="deleteChats">Delete chat history</button>
+     <button class="secondary" id="deleteNotes">Delete notes</button>
+     <button class="danger" id="deleteAll">Delete all account data</button>
+     <p style="font-size:11px;color:var(--muted);margin-top:10px">These actions affect only your account on this device.</p>
+   </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="about">
+   <div class="section-head"><h2>About KEYRADDIIN AI</h2></div>
+   <div class="panel">
+     <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+       <div class="logo" style="width:52px;height:52px;font-size:24px">K</div>
+       <div>
+         <h2 style="margin:0">KEYRADDIIN AI</h2>
+         <p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Version 1.1.0 · Your Personal AI Learning Assistant</p>
+       </div>
+     </div>
+     <p style="font-size:13px;color:var(--muted);line-height:1.8">KEYRADDIIN AI is a learning and productivity web application. It connects to the KEYRADDIIN AI backend for chat responses. Features that depend on a configured AI service show a clear connection error if the service is unavailable.</p>
+   </div>
+
+   <div class="panel"><h2>Features</h2>
+     <ul style="font-size:12.5px;color:var(--muted);line-height:2;padding-left:20px">
+       <li><b style="color:var(--text)">AI Chat</b> — Ask questions, get explanations, solve math with LaTeX rendering.</li>
+       <li><b style="color:var(--text)">Student Tools</b> — Math, Physics, Chemistry, Biology, English, Geography, History, Writing, Translation, Exam Practice.</li>
+       <li><b style="color:var(--text)">AI Teacher</b> — Structured study prompts for any subject.</li>
+       <li><b style="color:var(--text)">PDF Reader</b> — Open local PDFs on your device (not uploaded).</li>
+       <li><b style="color:var(--text)">Voice Demo</b> — Browser speech recognition and text-to-speech.</li>
+       <li><b style="color:var(--text)">AI Memory</b> — Local notes stored per account on this device.</li>
+       <li><b style="color:var(--text)">My Profile & Social</b> — Personal info and validated social links.</li>
+       <li><b style="color:var(--text)">Premium</b> — Support via M-Pesa or E-Birr.</li>
+     </ul>
+   </div>
+
+   <div class="panel"><h2>Demo account limitations</h2>
+     <ul style="font-size:12.5px;color:var(--muted);line-height:1.9;padding-left:20px">
+       <li>Account data is stored only in this browser on this device.</li>
+       <li>Accounts do not sync across devices or browsers.</li>
+       <li>Passwords are hashed with Web Crypto (PBKDF2-SHA256) but this is a demo system — not production-grade security.</li>
+       <li>You can delete your demo account at any time from Settings.</li>
+     </ul>
+   </div>
+
+   <div class="panel"><h2>Privacy</h2>
+     <p style="font-size:12.5px;color:var(--muted);line-height:1.8">Your profile, chat history, notes, settings and social links stay in your browser's localStorage under your account namespace. Only the text of messages you send goes to the backend when you use AI Chat. Images and documents attached to messages are not sent to the backend in this version unless the backend confirms support.</p>
+   </div>
+
+   <div class="panel"><h2>Backend status</h2>
+     <p style="font-size:12px;color:var(--muted);line-height:1.6">Backend URL: <code style="background:#0a1424;padding:2px 6px;border-radius:5px;font-size:11px;color:#a5d6ff">https://keyraddiin-ai-backend.onrender.com</code></p>
+     <p style="font-size:12px;color:var(--muted);line-height:1.6">Current status: <span id="aboutBackendStatus">not checked</span></p>
+     <button class="secondary" id="aboutTestBackend">Test backend health</button>
+   </div>
+
+   <div class="panel"><h2>Contact</h2>
+     <p style="font-size:12.5px;color:var(--muted);line-height:1.8">Telegram channel: <a href="https://t.me/Keyraddiinmedia" target="_blank" rel="noopener noreferrer" style="color:#7cb3ff">t.me/Keyraddiinmedia</a></p>
+   </div>
+  </section>
+
+ </div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+'use strict';
+const $ = id => document.getElementById(id);
+const STORAGE = {
+  ACCOUNTS:'kai_v110_accounts',
+  CURRENT:'kai_v110_current',
+  REMEMBER:'kai_v110_remember',
+  ARCHIVE:'kai_v100_archive',
+  LEGACY:['kai_history','kai_memory','kai_settings','kai_api_base'],
+  userKey:(uid,k)=>`kai_v110_${uid}_${k}`
+};
+const STUDENT_TOOLS = [
+  {id:'math',icon:'∑',name:'Mathematics Solver',desc:'Step-by-step solutions with LaTeX rendering.',build:(t)=>`You are a patient mathematics tutor. Solve this step by step, explaining every stage and naming the rule used: ${t}\n\nUse clear LaTeX for formulas: inline math like $x^2$ and display math like $$\\frac{a}{b}$$.`},
+  {id:'physics',icon:'⚛',name:'Physics Tutor',desc:'Concepts, formulas and worked examples.',build:(t)=>`You are a physics tutor. Explain this concept clearly, name the relevant laws, and give one worked example: ${t}\n\nUse LaTeX for equations (e.g. $F = ma$).`},
+  {id:'chemistry',icon:'⚗',name:'Chemistry Tutor',desc:'Reactions, equations and reasoning.',build:(t)=>`You are a chemistry tutor. Explain this topic with balanced equations (use LaTeX) and the underlying reasoning: ${t}`},
+  {id:'biology',icon:'🧬',name:'Biology Tutor',desc:'Processes, structures and exam-ready notes.',build:(t)=>`You are a biology tutor. Explain this topic with clear stages/diagrams described in words, key terms, and an exam tip: ${t}`},
+  {id:'english',icon:'📝',name:'English Learning',desc:'Grammar, vocabulary and writing.',build:(t)=>`You are an English language coach. Help me with this: ${t}\n\nGive clear explanations, examples and one practice exercise. Correct any mistakes I make.`},
+  {id:'geography',icon:'🌍',name:'Geography Assistant',desc:'Physical, human and regional geography.',build:(t)=>`You are a geography tutor. Explain this topic with clear structure: ${t}\n\nInclude key facts, cause-and-effect, and one exam-style question at the end.`},
+  {id:'history',icon:'📜',name:'History Assistant',desc:'Events, dates and causes.',build:(t)=>`You are a history tutor. Explain this topic with date order, key causes, key people and outcomes: ${t}\n\nDo not invent facts. If a detail is uncertain, say so.`},
+  {id:'writing',icon:'✍',name:'Writing Assistant',desc:'Essays, letters, paragraphs and structure.',build:(t)=>`You are a writing coach. Help me with this writing task: ${t}\n\nImprove clarity, structure and word choice. Explain your suggestions.`},
+  {id:'translation',icon:'🌐',name:'Translation Assistant',desc:'Translate between languages accurately.',build:(t)=>`Translate the following text and explain any tricky choices. If a word has no direct translation, give the closest option and explain: ${t}`},
+  {id:'exam',icon:'🎯',name:'Exam Practice',desc:'Generate practice questions and answers.',build:(t)=>`Create a short practice exam with 5 questions on this topic, then provide answers at the end: ${t}\n\nMix easy, medium and hard questions.`}
+];
+let currentUser=null;
+let chats=[];
+let currentId=null;
+let busy=false;
+let attachments=[];
+let i18n={en:{},om:{}};
+const I18N_EN={
+  nav_workspace:'WORKSPACE',nav_preferences:'PREFERENCES',
+  nav_home:'Home dashboard',nav_chat:'AI Chat',nav_history:'Chat history',
+  nav_teacher:'AI Teacher',nav_student:'Student Tools',nav_pdf:'PDF Reader',
+  nav_voice:'Voice Demo',nav_memory:'AI Memory',nav_premium:'Premium',
+  nav_profile:'My Profile',nav_settings:'Settings',nav_about:'About & Help',
+  nav_newchat:'New conversation',
+  page_home:'Home dashboard',page_chat:'AI Chat',page_history:'Chat history',
+  page_teacher:'AI Teacher',page_student:'Student Tools',page_pdf:'PDF Reader',
+  page_voice:'Voice Demo',page_memory:'AI Memory',page_premium:'Premium',
+  page_profile:'My Profile',page_settings:'Settings',page_about:'About & Help'
+};
+const I18N_OM={
+  nav_workspace:'HOJII',nav_preferences:'FILANNOO',
+  nav_home:'Fuula Duraa',nav_chat:'Chat AI',nav_history:'Seenaa Chat',
+  nav_teacher:'Barsiisaa AI',nav_student:'Meeshaalee Barataa',nav_pdf:'Dubbisaa PDF',
+  nav_voice:'Sagalee Demo',nav_memory:'Yaadannoo AI',nav_premium:'Premium',
+  nav_profile:'Profaayilii Koo',nav_settings:'Qindaa\'ina',nav_about:'Waa\'ee & Gargaarsa',
+  nav_newchat:'Chat Haaraa',
+  page_home:'Fuula Duraa',page_chat:'Chat AI',page_history:'Seenaa Chat',
+  page_teacher:'Barsiisaa AI',page_student:'Meeshaalee Barataa',page_pdf:'Dubbisaa PDF',
+  page_voice:'Sagalee Demo',page_memory:'Yaadannoo AI',page_premium:'Premium',
+  page_profile:'Profaayilii Koo',page_settings:'Qindaa\'ina',page_about:'Waa\'ee & Gargaarsa'
+};
+i18n.en=I18N_EN;i18n.om=I18N_OM;
+let currentLang='en';
+function t(key){return (i18n[currentLang]&&i18n[currentLang][key])||i18n.en[key]||key;}
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(i18n[currentLang]&&i18n[currentLang][k])el.textContent=i18n[currentLang][k];
+  });
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',2800);}
+function escapeHtml(s){const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+async function hashPassword(password,salt){
+  const enc=new TextEncoder();
+  const keyMaterial=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:150000,hash:'SHA-256'},keyMaterial,256);
+  return Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function getAccounts(){try{return JSON.parse(localStorage.getItem(STORAGE.ACCOUNTS)||'[]')}catch{return[]}}
+function saveAccounts(a){localStorage.setItem(STORAGE.ACCOUNTS,JSON.stringify(a));}
+async function createAccount({fullName,username,email,password}){
+  const uname=username.trim().toLowerCase();
+  if(!/^[a-z0-9_]{3,24}$/.test(uname))throw new Error('Username must be 3-24 characters: lowercase letters, numbers, underscore.');
+  const accounts=getAccounts();
+  if(accounts.some(a=>a.username.toLowerCase()===uname))throw new Error('That username is already taken.');
+  const salt=uid()+uid();
+  const passwordHash=await hashPassword(password,salt);
+  const account={id:uid(),username:uname,fullName:fullName.trim(),email:(email||'').trim(),salt,passwordHash,createdAt:Date.now()};
+  accounts.push(account);
+  saveAccounts(accounts);
+  return account;
+}
+async function verifyLogin(username,password){
+  const accounts=getAccounts();
+  const acc=accounts.find(a=>a.username.toLowerCase()===username.trim().toLowerCase());
+  if(!acc)throw new Error('Invalid username or password.');
+  const hash=await hashPassword(password,acc.salt);
+  if(hash!==acc.passwordHash)throw new Error('Invalid username or password.');
+  return acc;
+}
+function archiveLegacy(){
+  const found={};
+  let any=false;
+  STORAGE.LEGACY.forEach(k=>{const v=localStorage.getItem(k);if(v!==null){found[k]=v;any=true;localStorage.removeItem(k);}});
+  if(any){localStorage.setItem(STORAGE.ARCHIVE,JSON.stringify({archivedAt:Date.now(),data:found}));}
+}
+function udataGet(key,fallback){
+  if(!currentUser)return fallback;
+  try{const v=localStorage.getItem(STORAGE.userKey(currentUser.id,key));if(v===null)return fallback;return JSON.parse(v);}catch{return fallback;}
+}
+function udataSet(key,value){
+  if(!currentUser)return;
+  localStorage.setItem(STORAGE.userKey(currentUser.id,key),JSON.stringify(value));
+}
+function udataDel(key){if(!currentUser)return;localStorage.removeItem(STORAGE.userKey(currentUser.id,key));}
+function apiBase(){
+  const el=$('apiBase');
+  return ((el&&el.value)||udataGet('apiBase','')||'https://keyraddiin-ai-backend.onrender.com').trim().replace(/\/+$/,'');
+}
+function initials(name){
+  const parts=(name||'U').trim().split(/\s+/).filter(Boolean);
+  if(!parts.length)return 'U';
+  if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
+function setAvatarText(){
+  const av=$('userAvatar');
+  if(av&&currentUser)av.textContent=initials(currentUser.fullName||currentUser.username);
+  const pu=$('profileAvatar');
+  if(pu&&currentUser)pu.textContent=initials(currentUser.fullName||currentUser.username);
+  const un=$('userName');
+  if(un&&currentUser)un.textContent=currentUser.fullName||currentUser.username;
+}
+function go(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  const titles={home:t('page_home'),chat:t('page_chat'),history:t('page_history'),teacher:t('page_teacher'),student:t('page_student'),pdf:t('page_pdf'),voice:t('page_voice'),memory:t('page_memory'),premium:t('page_premium'),profile:t('page_profile'),settings:t('page_settings'),about:t('page_about')};
+  $('pageTitle').textContent=titles[view]||'KEYRADDIIN AI';
+  $('sidebar').classList.remove('open');
+  if(view==='history')renderHistory();
+  if(view==='memory')renderMemoryList();
+  if(view==='profile')renderProfile();
+  if(view==='chat')$('prompt').focus();
+  if(view==='settings')fillSettings();
+  if(view==='student')renderStudentTools();
+  if(view==='about')refreshAboutBackend();
+}
+function renderStudentTools(){
+  const g=$('toolsGrid');
+  if(g.dataset.rendered==='1')return;
+  g.innerHTML='';
+  STUDENT_TOOLS.forEach(tool=>{
+    const c=document.createElement('div');
+    c.className='tool-card';
+    c.innerHTML=`<div class="ticon">${tool.icon}</div><h3>${escapeHtml(tool.name)}</h3><p>${escapeHtml(tool.desc)}</p>`;
+    c.onclick=()=>{
+      go('chat');
+      const promptText=tool.build('your question or topic here');
+      $('prompt').value=promptText;
+      $('prompt').focus();
+      toast(`${tool.name} prompt loaded — edit and send`);
+    };
+    g.appendChild(c);
+  });
+  g.dataset.rendered='1';
+}
+function newChat(){
+  currentId=null;
+  $('chatSub').textContent='New conversation';
+  $('messages').innerHTML=`<div class="welcome" id="welcome"><div class="orb">✧</div><h2>What can I help you with?</h2><p>Ask a question, learn a new concept, or work through an idea step by step. Math supported with LaTeX.</p><div class="suggestions"><button>Explain photosynthesis step by step</button><button>Solve: $x^2 - 5x + 6 = 0$</button><button>Help me study English grammar</button></div></div>`;
+  bindSuggestions();
+  go('chat');
+}
+function bindSuggestions(){
+  document.querySelectorAll('.suggestions button').forEach(b=>b.onclick=()=>{$('prompt').value=b.textContent;$('prompt').focus();});
+}
+function activeChat(){
+  let c=chats.find(x=>x.id===currentId);
+  if(!c){
+    c={id:uid(),title:'New conversation',created:Date.now(),messages:[]};
+    chats.unshift(c);
+    currentId=c.id;
+  }
+  return c;
+}
+function saveChats(){if(currentUser)udataSet('chats',chats);}
+function renderMarkdownSafe(text){
+  try{
+    if(window.marked&&window.DOMPurify){
+      const html=window.marked.parse(text,{breaks:true,gfm:true});
+      return window.DOMPurify.sanitize(html,{ADD_ATTR:['target','rel']});
+    }
+  }catch(e){}
+  return escapeHtml(text).replace(/\n/g,'<br>');
+}
+function addMessage(role,text,meta){
+  meta=meta||{};
+  const wrap=document.createElement('div');
+  wrap.className='msg '+role;
+  const av=document.createElement('div');
+  av.className='avatar';
+  av.textContent=role==='user'?'Y':'✧';
+  const body=document.createElement('div');
+  const bubble=document.createElement('div');
+  bubble.className='bubble';
+  if(role==='assistant'){bubble.innerHTML=renderMarkdownSafe(text);}
+  else{bubble.textContent=text;}
+  body.appendChild(bubble);
+  if(meta.attachments&&meta.attachments.length){
+    const attLine=document.createElement('div');
+    attLine.style.cssText='font-size:10.5px;color:var(--muted);margin-top:5px';
+    attLine.textContent='📎 ' + meta.attachments.map(a=>a.name).join(', ');
+    body.appendChild(attLine);
+  }
+  const time=document.createElement('div');
+  time.className='msg-time';
+  time.textContent=new Date(meta.ts||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  body.appendChild(time);
+  const actions=document.createElement('div');
+  actions.className='msg-actions';
+  const copyBtn=document.createElement('button');
+  copyBtn.textContent='Copy';
+  copyBtn.onclick=()=>{navigator.clipboard?.writeText(text).then(()=>toast('Copied')).catch(()=>toast('Copy failed'));};
+  actions.appendChild(copyBtn);
+  if(role==='assistant'){
+    const retryBtn=document.createElement('button');
+    retryBtn.textContent='Retry';
+    retryBtn.onclick=()=>{
+      const c=chats.find(x=>x.id===currentId);
+      if(!c)return;
+      const lastUser=[...c.messages].reverse().find(m=>m.role==='user');
+      if(!lastUser){toast('Nothing to retry');return;}
+      $('prompt').value=lastUser.content;
+      $('prompt').focus();
+      toast('Last message loaded — press Send to retry');
+    };
+    actions.appendChild(retryBtn);
+  }
+  body.appendChild(actions);
+  wrap.append(av,body);
+  $('messages').appendChild(wrap);
+  $('messages').scrollTop=$('messages').scrollHeight;
+  if(role==='assistant'&&window.MathJax&&window.MathJax.typesetPromise){
+    window.MathJax.typesetPromise([bubble]).catch(()=>{});
+  }
+  bubble.querySelectorAll('.copy-code').forEach(btn=>{});
+  bubble.addEventListener('click',e=>{
+    const t=e.target;
+    if(t&&t.classList&&t.classList.contains('copy-code')){
+      const code=t.closest('.code-block')?.querySelector('code')?.textContent||'';
+      navigator.clipboard?.writeText(code).then(()=>toast('Code copied')).catch(()=>toast('Copy failed'));
+    }
+  });
+}
+async function send(){
+  const text=$('prompt').value.trim();
+  if((!text&&attachments.length===0)||busy)return;
+  busy=true;$('sendBtn').disabled=true;
+  const c=activeChat();
+  if(c.messages.length===0)c.title=(text||'Attachment message').slice(0,42);
+  const msgMeta={ts:Date.now(),attachments:attachments.map(a=>({name:a.name,type:a.type,size:a.size}))};
+  const userText=text||('📎 ' + attachments.map(a=>a.name).join(', '));
+  c.messages.push({role:'user',content:userText,ts:msgMeta.ts,attachments:msgMeta.attachments});
+  addMessage('user',userText,msgMeta);
+  $('prompt').value='';
+  $('prompt').style.height='auto';
+  attachments=[];
+  renderAttachPreview();
+  $('chatSub').textContent=c.title;
+  const pending=document.createElement('div');
+  pending.className='msg assistant';
+  pending.id='pending';
+  pending.innerHTML='<div class="avatar">✧</div><div class="bubble">Thinking…</div>';
+  $('messages').appendChild(pending);
+  $('messages').scrollTop=$('messages').scrollHeight;
+  let payloadText=text;
+  if(!payloadText&&msgMeta.attachments.length){
+    payloadText='[User attached file(s): '+msgMeta.attachments.map(a=>a.name).join(', ')+'. Image/file analysis is not supported by the current backend unless confirmed.]';
+  }else if(msgMeta.attachments.length){
+    payloadText=text+'\n\n[User attached file(s): '+msgMeta.attachments.map(a=>a.name).join(', ')+'. Image/file analysis depends on backend support.]';
+  }
+  try{
+    const res=await fetch(apiBase()+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:payloadText})});
+    let data;const raw=await res.text();
+    try{data=JSON.parse(raw);}catch{data={detail:raw};}
+    if(!res.ok)throw new Error(data.detail||data.message||('Server error '+res.status));
+    const answer=typeof data==='string'?data:(data.response??data.reply??data.answer??data.message??data.output??data.result);
+    if(typeof answer!=='string'||!answer.trim())throw new Error('The backend replied, but its response field was not recognized. Check the /docs API response schema.');
+    pending.remove();
+    c.messages.push({role:'assistant',content:answer,ts:Date.now()});
+    addMessage('assistant',answer,{ts:Date.now()});
+    saveChats();
+  }catch(e){
+    pending.remove();
+    const msg='I could not get an AI response. '+(e.message||'Please check your backend connection and configuration.');
+    addMessage('assistant',msg,{ts:Date.now()});
+    c.messages.push({role:'assistant',content:msg,ts:Date.now()});
+    saveChats();
+  }finally{
+    busy=false;$('sendBtn').disabled=false;$('prompt').focus();
+  }
+}
+function renderHistory(){
+  const list=$('historyList');
+  const q=($('historySearch').value||'').toLowerCase().trim();
+  list.innerHTML='';
+  const filtered=chats.filter(c=>!q||c.title.toLowerCase().includes(q)||c.messages.some(m=>m.content.toLowerCase().includes(q)));
+  if(!filtered.length){
+    list.innerHTML='<div class="empty">'+(chats.length?'No conversations match your search.':'No conversations saved yet.')+'</div>';
+    return;
+  }
+  filtered.forEach(c=>{
+    const row=document.createElement('div');
+    row.className='history-item';
+    const open=document.createElement('button');
+    const b=document.createElement('b');b.textContent=c.title;
+    const sm=document.createElement('small');sm.textContent=new Date(c.created).toLocaleString()+' · '+c.messages.length+' messages';
+    open.append(b,sm);
+    open.onclick=()=>loadChat(c.id);
+    const acts=document.createElement('div');acts.className='history-actions';
+    const rename=document.createElement('button');rename.textContent='Rename';
+    rename.onclick=()=>{
+      const nn=prompt('Rename conversation:',c.title);
+      if(nn===null)return;
+      const v=nn.trim();
+      if(!v)return;
+      c.title=v;saveChats();renderHistory();
+      if(currentId===c.id)$('chatSub').textContent=v;
+    };
+    const del=document.createElement('button');del.textContent='Delete';del.style.color='#fb7185';
+    del.onclick=()=>{
+      if(!confirm('Delete this conversation?'))return;
+      chats=chats.filter(x=>x.id!==c.id);saveChats();renderHistory();
+      if(currentId===c.id)newChat();
+    };
+    acts.append(rename,del);
+    row.append(open,acts);
+    list.append(row);
+  });
+}
+function loadChat(id){
+  const c=chats.find(x=>x.id===id);
+  if(!c)return;
+  currentId=id;
+  $('messages').innerHTML='';
+  $('chatSub').textContent=c.title;
+  c.messages.forEach(m=>addMessage(m.role,m.content,{ts:m.ts,attachments:m.attachments}));
+  go('chat');
+}
+function renderAttachPreview(){
+  const box=$('attachPreview');
+  box.innerHTML='';
+  if(!attachments.length)return;
+  attachments.forEach((a,i)=>{
+    const el=document.createElement('div');
+    el.className='attachment-preview';
+    if(a.type.startsWith('image/')){
+      const img=document.createElement('img');img.src=a.dataUrl;img.alt=a.name;
+      el.appendChild(img);
+    }
+    const fn=document.createElement('div');fn.className='fname';fn.textContent=a.name+' · '+Math.round(a.size/1024)+' KB';
+    el.appendChild(fn);
+    const rm=document.createElement('button');rm.className='remove-att';rm.textContent='✕';
+    rm.onclick=()=>{attachments.splice(i,1);renderAttachPreview();};
+    el.appendChild(rm);
+    box.appendChild(el);
+  });
+}
+function handleAttachment(file){
+  const maxSize=10*1024*1024;
+  if(file.size>maxSize){toast('File too large (max 10 MB).');return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    attachments.push({name:file.name,type:file.type,size:file.size,dataUrl:reader.result});
+    renderAttachPreview();
+    toast('Attached: '+file.name);
+  };
+  reader.onerror=()=>toast('Could not read file.');
+  reader.readAsDataURL(file);
+}
+function renderMemoryList(){
+  const notes=udataGet('notes',[]);
+  const box=$('memoryList');
+  box.innerHTML='';
+  if(!notes.length){box.innerHTML='<div class="empty">No saved notes yet.</div>';return;}
+  notes.forEach((n,i)=>{
+    const row=document.createElement('div');
+    row.className='history-item';
+    const txt=document.createElement('div');
+    txt.style.cssText='flex:1;min-width:0;font-size:12.5px;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere';
+    txt.textContent=n.text;
+    const sm=document.createElement('small');
+    sm.textContent=new Date(n.ts).toLocaleString();
+    sm.style.cssText='display:block;color:var(--muted);font-size:10px;margin-top:4px';
+    const wrapTxt=document.createElement('div');wrapTxt.style.flex='1';wrapTxt.style.minWidth='0';
+    wrapTxt.append(txt,sm);
+    const acts=document.createElement('div');acts.className='history-actions';
+    const edit=document.createElement('button');edit.textContent='Edit';
+    edit.onclick=()=>{
+      const nn=prompt('Edit note:',n.text);
+      if(nn===null)return;
+      const v=nn.trim();
+      if(!v)return;
+      notes[i].text=v;udataSet('notes',notes);renderMemoryList();
+    };
+    const del=document.createElement('button');del.textContent='Delete';del.style.color='#fb7185';
+    del.onclick=()=>{notes.splice(i,1);udataSet('notes',notes);renderMemoryList();};
+    acts.append(edit,del);
+    row.append(wrapTxt,acts);
+    box.append(row);
+  });
+}
+function renderProfile(){
+  const p=udataGet('profile',{});
+  $('pfFullName').value=p.fullName||currentUser?.fullName||'';
+  $('pfUsername').value=currentUser?.username||'';
+  $('pfEmail').value=p.email||currentUser?.email||'';
+  $('pfBio').value=p.bio||'';
+  $('pfLevel').value=p.level||'';
+  $('pfLang').value=p.lang||'English';
+  $('pfInterests').value=p.interests||'';
+  $('pfGoals').value=p.goals||'';
+  setAvatarText();
+  renderSocials();
+}
+function validateUrl(u){
+  try{
+    const url=new URL(u);
+    return url.protocol==='http:'||url.protocol==='https:';
+  }catch{return false;}
+}
+function renderSocials(){
+  const socials=udataGet('social',[]);
+  const box=$('socialList');
+  box.innerHTML='';
+  if(!socials.length){box.innerHTML='<div class="empty" style="padding:12px;text-align:left">No social links yet.</div>';return;}
+  socials.forEach((s,i)=>{
+    const row=document.createElement('div');
+    row.className='history-item';
+    const left=document.createElement('div');left.style.flex='1';left.style.minWidth='0';
+    const b=document.createElement('b');b.style.cssText='font-size:12px;display:block;text-transform:capitalize';b.textContent=s.type;
+    const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='color:#7cb3ff;font-size:11.5px;display:block;overflow-wrap:anywhere;text-decoration:underline';a.textContent=s.url;
+    left.append(b,a);
+    const acts=document.createElement('div');acts.className='history-actions';
+    const edit=document.createElement('button');edit.textContent='Edit';
+    edit.onclick=()=>{
+      const nn=prompt('Edit URL:',s.url);
+      if(nn===null)return;
+      const v=nn.trim();
+      if(!validateUrl(v)){toast('URL must start with http:// or https://');return;}
+      socials[i].url=v;udataSet('social',socials);renderSocials();
+    };
+    const del=document.createElement('button');del.textContent='Remove';del.style.color='#fb7185';
+    del.onclick=()=>{socials.splice(i,1);udataSet('social',socials);renderSocials();};
+    acts.append(edit,del);
+    row.append(left,acts);
+    box.append(row);
+  });
+}
+function fillSettings(){
+  const s=udataGet('settings',{});
+  $('themeSelect').value=s.theme||(document.body.classList.contains('light')?'light':'dark');
+  $('uiLang').value=s.lang||currentLang;
+  $('setUsername').value=currentUser?.username||'';
+  $('setCreated').value=currentUser?new Date(currentUser.createdAt).toLocaleDateString():'';
+  $('apiBase').value=udataGet('apiBase','')||'https://keyraddiin-ai-backend.onrender.com';
+}
+function setTheme(v){
+  document.body.classList.toggle('light',v==='light');
+  $('themeSelect').value=v;
+  const s=udataGet('settings',{});s.theme=v;udataSet('settings',s);
+}
+function setLang(v){
+  currentLang=v;
+  applyI18n();
+  const s=udataGet('settings',{});s.lang=v;udataSet('settings',s);
+  $('uiLang').value=v;
+  document.documentElement.lang=v==='om'?'om':'en';
+  go(document.querySelector('.view.active')?.id||'home');
+}
+async function refreshAboutBackend(){
+  const el=$('aboutBackendStatus');
+  if(!el)return;
+  el.textContent='checking…';
+  try{
+    const r=await fetch(apiBase()+'/health');
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json().catch(()=>({}));
+    el.textContent='online — '+JSON.stringify(d).slice(0,140);
+    el.style.color='#34d399';
+  }catch(e){
+    el.textContent='unavailable — '+(e.message||'network error');
+    el.style.color='#fb7185';
+  }
+}
+async function enterApp(){
+  chats=udataGet('chats',[]);
+  currentId=null;
+  $('authScreen').style.display='none';
+  $('appScreen').style.display='grid';
+  setAvatarText();
+  const s=udataGet('settings',{});
+  if(s.theme)setTheme(s.theme);
+  if(s.lang){currentLang=s.lang;applyI18n();document.documentElement.lang=s.lang==='om'?'om':'en';}
+  else{currentLang='en';applyI18n();}
+  $('chatSub').textContent='New conversation';
+  bindSuggestions();
+  go('home');
+  testBackendHealth();
+}
+function showAuth(){
+  $('appScreen').style.display='none';
+  $('authScreen').style.display='grid';
+  const remembered=localStorage.getItem(STORAGE.REMEMBER);
+  if(remembered){$('loginUsername').value=remembered;$('rememberMe').checked=true;}
+}
+async function testBackendHealth(){
+  try{
+    const r=await fetch(apiBase()+'/health');
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    $('backendStatus').textContent='Online';
+  }catch{$('backendStatus').textContent='Unavailable';}
+}
+function logout(){
+  localStorage.removeItem(STORAGE.CURRENT);
+  currentUser=null;
+  chats=[];
+  currentId=null;
+  $('loginPassword').value='';
+  showAuth();
+}
+document.querySelectorAll('[data-auth]').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('[data-auth]').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.auth-form').forEach(f=>f.classList.remove('active'));
+    $(b.dataset.auth==='login'?'loginForm':'registerForm').classList.add('active');
+    $('loginError').classList.remove('show');
+    $('registerError').classList.remove('show');
+    $('registerSuccess').classList.remove('show');
+  };
+});
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const u=$('loginUsername').value.trim();
+  const p=$('loginPassword').value;
+  const err=$('loginError');
+  err.classList.remove('show');
+  if(!u||!p){err.textContent='Enter username and password.';err.classList.add('show');return;}
+  try{
+    const acc=await verifyLogin(u,p);
+    currentUser=acc;
+    localStorage.setItem(STORAGE.CURRENT,acc.id);
+    if($('rememberMe').checked)localStorage.setItem(STORAGE.REMEMBER,u);
+    else localStorage.removeItem(STORAGE.REMEMBER);
+    archiveLegacy();
+    await enterApp();
+    toast('Welcome back, '+(acc.fullName||acc.username));
+  }catch(ex){err.textContent=ex.message;err.classList.add('show');}
+});
+$('registerForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const err=$('registerError');
+  const succ=$('registerSuccess');
+  err.classList.remove('show');succ.classList.remove('show');
+  const fullName=$('regFullName').value.trim();
+  const username=$('regUsername').value.trim();
+  const email=$('regEmail').value.trim();
+  const password=$('regPassword').value;
+  const confirm=$('regConfirm').value;
+  if(!fullName){err.textContent='Full name is required.';err.classList.add('show');return;}
+  if(!username){err.textContent='Username is required.';err.classList.add('show');return;}
+  if(!/^[a-z0-9_]{3,24}$/.test(username.toLowerCase())){err.textContent='Username must be 3-24 characters: lowercase letters, numbers, underscore.';err.classList.add('show');return;}
+  if(password.length<6){err.textContent='Password must be at least 6 characters.';err.classList.add('show');return;}
+  if(password!==confirm){err.textContent='Passwords do not match.';err.classList.add('show');return;}
+  try{
+    const acc=await createAccount({fullName,username,email,password});
+    succ.textContent='Account created! You can now log in with username "'+acc.username+'".';
+    succ.classList.add('show');
+    $('registerForm').reset();
+    setTimeout(()=>{
+      document.querySelector('[data-auth="login"]').click();
+      $('loginUsername').value=acc.username;
+      $('loginPassword').focus();
+    },1200);
+  }catch(ex){err.textContent=ex.message;err.classList.add('show');}
+});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+$('startChat').onclick=()=>go('chat');
+$('newChatSide').onclick=()=>newChat();
+$('clearChat').onclick=()=>newChat();
+$('themeBtn').onclick=()=>setTheme(document.body.classList.contains('light')?'dark':'light');
+$('userBtn').onclick=e=>{e.stopPropagation();$('userDropdown').classList.toggle('show');};
+document.addEventListener('click',e=>{
+  const dd=$('userDropdown');
+  if(dd&&!e.target.closest('.user-menu'))dd.classList.remove('show');
+  const am=$('attachMenu');
+  if(am&&am.classList.contains('show')&&!e.target.closest('.composer'))am.classList.remove('show');
+});
+$('logoutBtn').onclick=logout;
+$('logoutBtn2').onclick=logout;
+$('goProfile').onclick=()=>go('profile');
+$('sendBtn').onclick=send;
+$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+$('prompt').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,140)+'px';});
+$('attachBtn').onclick=e=>{e.stopPropagation();$('attachMenu').classList.toggle('show');};
+document.querySelectorAll('[data-attach]').forEach(b=>{
+  b.onclick=()=>{
+    const kind=b.dataset.attach;
+    const input=document.createElement('input');
+    input.type='file';
+    if(kind==='image')input.accept='image/*';
+    else if(kind==='camera'){input.accept='image/*';input.capture='environment';}
+    else if(kind==='pdf')input.accept='application/pdf';
+    else input.accept='.doc,.docx,.txt,.md,.csv,.xls,.xlsx,.ppt,.pptx';
+    input.onchange=()=>{if(input.files[0])handleAttachment(input.files[0]);};
+    input.click();
+    $('attachMenu').classList.remove('show');
+  };
+});
+$('teacherStart').onclick=()=>go('teacher');
+$('makeLesson').onclick=()=>{
+  const s=$('subject').value.trim(),g=$('grade').value.trim(),t=$('topic').value.trim(),l=$('teachLang').value;
+  if(!s||!t){toast('Enter a subject and topic first.');return;}
+  const p=`Act as a patient teacher. Teach ${t} in ${s} for ${g||'my level'}. Language preference: ${l}. Explain step by step, define key terms, give clear examples, then provide five practice questions. Use LaTeX for mathematical formulas. Do not invent textbook-specific facts.`;
+  $('prompt').value=p;
+  go('chat');
+  $('prompt').focus();
+};
+$('pdfFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.type!=='application/pdf'){toast('Please select a PDF file.');return;}
+  const url=URL.createObjectURL(f);
+  $('pdfFrame').src=url;
+  $('pdfName').textContent=f.name+' · opened locally';
+  $('clearPdf').style.display='inline-block';
+};
+$('clearPdf').onclick=()=>{
+  $('pdfFrame').src='';
+  $('pdfName').textContent='';
+  $('pdfFile').value='';
+  $('clearPdf').style.display='none';
+};
+let recognition=null;
+$('voiceStart').onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Speech recognition is not supported in this browser.');return;}
+  try{
+    recognition=new SR();
+    recognition.lang=$('voiceLang').value;
+    recognition.interimResults=true;
+    recognition.continuous=true;
+    recognition.onresult=e=>{
+      let out='';
+      for(let i=e.resultIndex;i<e.results.length;i++)out+=e.results[i][0].transcript+' ';
+      $('voiceText').value+=out;
+    };
+    recognition.onerror=e=>toast('Voice error: '+e.error);
+    recognition.start();
+    toast('Listening…');
+  }catch(e){toast('Could not start microphone. Check browser permission.');}
+};
+$('voiceStop').onclick=()=>{recognition?.stop();toast('Listening stopped');};
+$('speakText').onclick=()=>{
+  if(!('speechSynthesis'in window)){toast('Speech output is not supported.');return;}
+  speechSynthesis.cancel();
+  speechSynthesis.speak(new SpeechSynthesisUtterance($('voiceText').value));
+};
+$('saveMemory').onclick=()=>{
+  const v=$('memoryInput').value.trim();
+  if(!v){toast('Write a note first.');return;}
+  const notes=udataGet('notes',[]);
+  notes.unshift({text:v,ts:Date.now()});
+  udataSet('notes',notes);
+  $('memoryInput').value='';
+  renderMemoryList();
+  toast('Note saved');
+};
+$('clearMemory').onclick=()=>{
+  if(!confirm('Delete all saved notes?'))return;
+  udataSet('notes',[]);
+  renderMemoryList();
+  toast('All notes cleared');
+};
+$('saveProfile').onclick=()=>{
+  const p={fullName:$('pfFullName').value.trim(),email:$('pfEmail').value.trim(),bio:$('pfBio').value.trim(),level:$('pfLevel').value,lang:$('pfLang').value,interests:$('pfInterests').value.trim(),goals:$('pfGoals').value.trim()};
+  udataSet('profile',p);
+  if(currentUser&&p.fullName){
+    const accounts=getAccounts();
+    const idx=accounts.findIndex(a=>a.id===currentUser.id);
+    if(idx>=0){accounts[idx].fullName=p.fullName;if(p.email)accounts[idx].email=p.email;saveAccounts(accounts);currentUser=accounts[idx];}
+  }
+  setAvatarText();
+  toast('Profile saved');
+};
+$('addSocial').onclick=()=>{
+  const type=$('socialType').value;
+  const url=$('socialUrl').value.trim();
+  if(!url){toast('Enter a URL');return;}
+  if(!validateUrl(url)){toast('URL must start with http:// or https://');return;}
+  const socials=udataGet('social',[]);
+  socials.push({type,url});
+  udataSet('social',socials);
+  $('socialUrl').value='';
+  renderSocials();
+  toast('Link added');
+};
+$('saveSettings').onclick=()=>{
+  setTheme($('themeSelect').value);
+  setLang($('uiLang').value);
+  const base=$('apiBase').value.trim().replace(/\/+$/,'');
+  if(base)udataSet('apiBase',base);
+  toast('Preferences saved');
+};
+$('testBackend').onclick=async()=>{
+  const out=$('testResult');out.textContent='Checking…';
+  const base=$('apiBase').value.trim().replace(/\/+$/,'');
+  if(base)udataSet('apiBase',base);
+  try{
+    const r=await fetch(apiBase()+'/health');
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    out.textContent='Backend is reachable: '+JSON.stringify(d).slice(0,200);
+    $('backendStatus').textContent='Online';
+  }catch(e){
+    out.textContent='Could not check backend: '+e.message+' (The service may be waking up or browser access may be blocked.)';
+    $('backendStatus').textContent='Unavailable';
+  }
+};
+$('aboutTestBackend').onclick=refreshAboutBackend;
+$('exportChats').onclick=()=>{
+  const blob=new Blob([JSON.stringify(chats,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='keyraddiin-ai-chat-history.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$('deleteChats').onclick=()=>{
+  if(!confirm('Delete all chat history for this account?'))return;
+  chats=[];currentId=null;saveChats();
+  renderHistory();
+  $('messages').innerHTML='<div class="empty">Chat history cleared.</div>';
+  $('chatSub').textContent='New conversation';
+  toast('Chat history deleted');
+};
+$('deleteNotes').onclick=()=>{
+  if(!confirm('Delete all saved notes for this account?'))return;
+  udataSet('notes',[]);renderMemoryList();
+  toast('Notes deleted');
+};
+$('deleteAll').onclick=()=>{
+  if(!confirm('Delete all data for this account (chats, notes, profile, settings, social links)?'))return;
+  if(currentUser){
+    ['chats','notes','profile','settings','social','apiBase'].forEach(k=>udataDel(k));
+  }
+  chats=[];currentId=null;
+  renderHistory();renderMemoryList();renderProfile();fillSettings();
+  toast('All account data deleted');
+};
+$('deleteAccount').onclick=async()=>{
+  if(!confirm('Delete your demo account permanently? This removes your profile, chats, notes, settings and social links from this browser.'))return;
+  const pw=prompt('Type your password to confirm deletion:');
+  if(pw===null)return;
+  if(!currentUser)return;
+  try{
+    const hash=await hashPassword(pw,currentUser.salt);
+    if(hash!==currentUser.passwordHash){toast('Password incorrect — account not deleted.');return;}
+  }catch{toast('Could not verify password.');return;}
+  const uidToDel=currentUser.id;
+  ['chats','notes','profile','settings','social','apiBase'].forEach(k=>udataDel(k));
+  const accounts=getAccounts().filter(a=>a.id!==uidToDel);
+  saveAccounts(accounts);
+  localStorage.removeItem(STORAGE.CURRENT);
+  currentUser=null;chats=[];currentId=null;
+  showAuth();
+  toast('Demo account deleted');
+};
+$('historySearch').addEventListener('input',renderHistory);
+(async function init(){
+  const currentId=localStorage.getItem(STORAGE.CURRENT);
+  if(currentId){
+    const acc=getAccounts().find(a=>a.id===currentId);
+    if(acc){
+      currentUser=acc;
+      archiveLegacy();
+      await enterApp();
+      return;
+    }
+  }
+  showAuth();
+})();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./service-worker.js').catch(err=>console.error('SW registration failed:',err));
+  });
+}
+})();
+</script>
+</body>
+</html>
